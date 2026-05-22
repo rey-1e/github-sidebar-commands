@@ -4,7 +4,9 @@
   "description": "Browse GitHub and run Git commands from the sidebar",
   "version": "1.0.0",
   "activationEvents": [
-    "*"
+    "onView:github-webview",
+    "onView:git-buttons-webview",
+    "onCommand:githubSidebar.focus"
   ],
   "engines": {
     "vscode": "^1.80.0"
@@ -61,6 +63,7 @@
           ],
           "items": {
             "type": "object",
+            "required": ["label", "command"],
             "properties": {
               "label": { "type": "string" },
               "command": { "type": "string" }
