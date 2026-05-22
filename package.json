@@ -1,0 +1,73 @@
+{
+  "name": "github-sidebar-commands",
+  "displayName": "GitHub Sidebar & Git Commands",
+  "description": "Browse GitHub and run Git commands from the sidebar",
+  "version": "1.0.0",
+  "activationEvents": [
+    "*"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "githubSidebar.focus",
+        "title": "GitHub: Open Sidebar",
+        "icon": "$(github)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "github-sidebar-container",
+          "title": "GitHub",
+          "icon": "resources/github.svg"
+        }
+      ]
+    },
+    "views": {
+      "github-sidebar-container": [
+        {
+          "type": "webview",
+          "id": "github-webview",
+          "name": "GitHub Browser"
+        },
+        {
+          "type": "webview",
+          "id": "git-buttons-webview",
+          "name": "Git Commands"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GitHub Sidebar Commands",
+      "properties": {
+        "githubSidebar.customCommands": {
+          "type": "array",
+          "description": "Add custom git commands. Use {input} in the command string to prompt the user for a value before running.",
+          "default": [
+            { "label": "Git Init (Initialize Repository)", "command": "git init" },
+            { "label": "Git Add All (Stage Changes)", "command": "git add ." },
+            { "label": "Git Status (Check Repo Status)", "command": "git status" },
+            { "label": "Git Push (Upload Commits)", "command": "git push" },
+            { "label": "Git Push Main (Upload to Main)", "command": "git push origin main" },
+            { "label": "Git Pull (Download & Merge)", "command": "git pull" },
+            { "label": "Git Fetch (Download History)", "command": "git fetch" },
+            { "label": "Git Checkout New Branch", "command": "git checkout -b {input}" },
+            { "label": "Git Log (View Commit History)", "command": "git log --oneline" }
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "command": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
