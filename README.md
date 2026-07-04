@@ -1,1 +1,1 @@
-# github-sidebar-commands
+# github-sidebar-commands - EDI PROJECT
